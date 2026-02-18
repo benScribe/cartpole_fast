@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cartpole-fast"
+version = "0.1.0"
+description = "JAX-accelerated cart-pole environment with neuromorphic benchmark suite (Plank et al. 2024)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Benjamin 'Bird' Gaskin"}]
+dependencies = [
+    "jax>=0.4.20",
+    "jaxlib>=0.4.20",
+]
+
+[project.optional-dependencies]
+render = ["matplotlib", "Pillow"]
+examples = ["evosax"]
+dev = ["pytest", "gymnasium"]
+benchmark = ["gymnasium", "modal"]
+all = ["cartpole-fast[render,examples,dev]"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cartpole_fast"]

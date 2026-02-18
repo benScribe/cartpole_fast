@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+*.gif
+!assets/*.gif
+*.npy
+.pytest_cache/
+.DS_Store
+uv.lock
+CLAUDE.md
+docs/notes/
